@@ -1,6 +1,6 @@
 {
   "name": "dregs",
-  "description": "Dregs's Claude Code plugin: your abuse ops from Claude. Triage a scored identity and tune rules without the dashboard.",
+  "description": "Dregs's Claude Code plugin: work fraud and abuse detection from Claude, and add Dregs to your app.",
   "owner": {
     "name": "Dregs",
     "email": "support@dregs.com",
@@ -11,7 +11,7 @@
       "name": "dregs",
       "displayName": "Dregs",
       "source": "./",
-      "description": "Your abuse ops from Claude. Open a scored identity, follow its links, triage the escalation, and tune badge and escalation rules without hopping through the dashboard. Connects over OAuth: run /mcp after installing.",
+      "description": "Work Dregs fraud and abuse detection from Claude instead of the dashboard: investigate a scored identity and the observations behind it, map its linked accounts, triage escalations, and tune badge and escalation rules, confirming before anything changes. Skills also add Dregs tracking, server events, and webhooks to your app. Connects over OAuth: run /mcp after installing.",
       "version": "1.4.0",
       "author": {
         "name": "Dregs"

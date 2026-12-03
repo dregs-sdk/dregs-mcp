@@ -2,7 +2,7 @@
   "name": "dregs",
   "displayName": "Dregs",
   "version": "1.4.0",
-  "description": "Your abuse ops from Claude. Open a scored identity, follow its links, triage the escalation, and tune badge and escalation rules without hopping through the dashboard. Connects over OAuth: run /mcp after installing.",
+  "description": "Work Dregs fraud and abuse detection from Claude instead of the dashboard: investigate a scored identity and the observations behind it, map its linked accounts, triage escalations, and tune badge and escalation rules, confirming before anything changes. Skills also add Dregs tracking, server events, and webhooks to your app. Connects over OAuth: run /mcp after installing.",
   "author": {
     "name": "Dregs",
     "email": "support@dregs.com",
@@ -17,6 +17,12 @@
     "bot-detection",
     "trust-and-safety",
     "identity-scoring",
+    "mcp",
     "dregs"
-  ]
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://dregs.com/manual/ai-agents/",
+  "supportUrl": "https://dregs.com/contact/",
+  "privacyPolicyUrl": "https://dregs.com/legal/privacy/",
+  "termsOfServiceUrl": "https://dregs.com/legal/terms/"
 }

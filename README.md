@@ -1,7 +1,8 @@
 # Dregs MCP
 
-Dregs MCP is your abuse ops, from the assistant you already use. Run Dregs from Claude, ChatGPT, or Cursor:
-open a scored identity and the observations behind its scores, follow its links to related accounts and devices,
+[Dregs](https://dregs.com) scores a SaaS app's users for fraud and abuse: fake signups, bots, duplicate accounts,
+referral fraud, and account takeover. Dregs MCP is your abuse ops, from the assistant you already use. Run Dregs from
+Claude, ChatGPT, or Cursor: open a scored identity and the observations behind its scores, follow its links to related accounts and devices,
 triage the escalation, and tune the badge and escalation rules that label and flag identities, all without hopping
 through the dashboard. It uses the [Model Context Protocol](https://modelcontextprotocol.io/) (MCP), so it also
 works with Codex, VS Code, and any other client that speaks MCP over HTTP.
@@ -42,6 +43,14 @@ into your application and for working with the data afterwards:
 
 Then run `/mcp`, pick **dregs**, and approve the OAuth connection in your browser. Ask Claude something like
 _"Summarize my Dregs account"_ to confirm it can reach your team.
+
+A few things to ask once it's connected:
+
+- _"Is jane@example.com a real customer? Walk me through the scores and what's behind them."_
+- _"Which accounts share a device or IP with user 4821, and do they look like one person?"_
+- _"Triage this week's open escalations, worst first."_
+- _"We keep flagging legitimate VPN users as suspicious. Propose a change to the escalation rule and preview it."_
+- _"Add Dregs to this app: the tracking script, identify at signup and login, and a webhook for escalations."_
 
 Without the plugin, add the server directly and Claude Code will walk you through OAuth:
 
@@ -88,6 +97,18 @@ The plugin's skills are workflows, not tool schemas; each reads the relevant man
 
 The integration skills edit your code, so they need a client with repository access such as Claude Code or Codex. The
 others work anywhere the server is connected.
+
+### What the plugin runs and sends
+
+The plugin contains no executable code: no hooks, commands, agents, or scripts. It registers one remote MCP server,
+`https://dregs.com/mcp`, and the ten skills above, which are Markdown instructions for Claude. Everything Claude reads
+from or writes to Dregs goes through that server, as the Dregs user and team you approved over OAuth, and nothing else
+is sent anywhere by the plugin itself.
+
+The integration skills change your application's code only with your confirmation. The code they add sends data to
+Dregs when your application runs: `dregs.js` sends browser events and device signals from your pages to `dregs.com`,
+and the server SDKs send the events and identity fields you choose to `dregs.com` with your secret key. Dregs handles
+that data under its [privacy policy](https://dregs.com/legal/privacy/) and [terms of service](https://dregs.com/legal/terms/).
 
 ## Connecting Claude Desktop and claude.ai to Dregs
 
@@ -205,9 +226,10 @@ that honor them can prompt before writes and deletes.
 
 ## Server SDKs
 
-Getting data into Dregs is a separate job from connecting an agent to it, and there is an official SDK for each of five
+Getting data into Dregs is a separate job from connecting an agent to it, and there is an official SDK for each of seven
 server languages. They cover sending events, reading an identity with its scores or its full analysis, requesting a
-re-score, and verifying webhook signatures, with typed errors per status and retries with backoff built in. Reach for
+re-score, and verifying webhook signatures, plus the groups, devices, and escalations a backend integration touches,
+with typed errors per status and retries with backoff built in. Reach for
 one before writing an HTTP client by hand; the plugin's `setup-events` skill does.
 
 | Language | Package | Install | Minimum | Source |
@@ -217,10 +239,13 @@ one before writing an HTTP client by hand; the plugin's `setup-events` skill doe
 | Java | `com.dregs:dregs-sdk` on Maven Central | add the Gradle or Maven coordinate | Java 17 | [dregs-sdk-java](https://github.com/dregs-sdk/dregs-sdk-java) |
 | Ruby | `dregs` on RubyGems | `bundle add dregs` | Ruby 3.1 | [dregs-sdk-ruby](https://github.com/dregs-sdk/dregs-sdk-ruby) |
 | PHP | `dregs/dregs-sdk` on Packagist | `composer require dregs/dregs-sdk` | PHP 8.2 | [dregs-sdk-php](https://github.com/dregs-sdk/dregs-sdk-php) |
+| Rust | `dregs` on crates.io | `cargo add dregs` | Rust 1.85, async on Tokio | [dregs-sdk-rust](https://github.com/dregs-sdk/dregs-sdk-rust) |
+| Elixir | `dregs` on Hex | add `{:dregs, "~> 1.0"}` to `mix.exs` | Elixir 1.15 | [dregs-sdk-elixir](https://github.com/dregs-sdk/dregs-sdk-elixir) |
 
 The SDKs are server-side only and authenticate with a credential's secret key (`sk_…`) as a bearer token. Browser
 tracking remains the `dregs.js` script with the public key (`pk_…`). On npm the bare `dregs` package is that browser
-script, not the SDK; the server SDK is `@dregs/sdk`.
+script, not the SDK; the server SDK is `@dregs/sdk`. On PyPI, RubyGems, crates.io, and Hex the bare `dregs` name is
+the SDK.
 
 ## Safety practices for AI fraud review
 
@@ -237,6 +262,7 @@ script, not the SDK; the server SDK is `@dregs/sdk`.
 
 - Setup help and questions: [support@dregs.com](mailto:support@dregs.com)
 - Security issues: see [SECURITY.md](SECURITY.md)
+- Privacy: [dregs.com/legal/privacy](https://dregs.com/legal/privacy/)
 - Problems with the contents of this repository (the README, plugin, or directory metadata): open an issue here
 
 ## What's in this repository
@@ -246,7 +272,7 @@ script, not the SDK; the server SDK is `@dregs/sdk`.
 | `server.json` | Dregs's entry in the [official MCP Registry](https://registry.modelcontextprotocol.io/) |
 | `glama.json` | Maintainer metadata for the [Glama](https://glama.ai/mcp/servers) listing |
 | `chatgpt-app-submission.json` | Tool annotations, justifications, and test cases for the ChatGPT plugin directory submission |
-| `.claude-plugin/`, `.mcp.json`, `skills/` | The Claude Code plugin and its marketplace manifest |
+| `.claude-plugin/`, `.mcp.json`, `skills/` | The Claude Code plugin, its icon, and its marketplace manifest |
 | `.github/workflows/` | Validation on every push, and registry publishing on release |
 
 ## Releasing a new version of the surface
