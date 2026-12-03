@@ -2,9 +2,21 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.dregs/dregs-mcp",
   "title": "Dregs",
-  "description": "Fraud and abuse detection for SaaS: investigate scored identities, triage escalations, tune rules.",
+  "description": "Find fake signups, bots, and duplicate accounts, and see why each was flagged, from your AI agent.",
   "version": "1.4.0",
   "websiteUrl": "https://dregs.com/manual/ai-agents/",
+  "icons": [
+    {
+      "src": "https://dregs.com/android-chrome-512x512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://dregs.com/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/dregs-sdk/dregs-mcp",
     "source": "github"

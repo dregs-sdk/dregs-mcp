@@ -2,7 +2,7 @@
   "name": "dregs",
   "displayName": "Dregs",
   "version": "1.4.0",
-  "description": "Dregs fraud and abuse detection integration. Investigate scored identities and their linked accounts, review and triage escalations, and tune badge and escalation rules against your own data. Connects over OAuth: run /mcp after installing.",
+  "description": "Find the fake signups, bots, and duplicate accounts in your app, and see exactly why each was flagged. Dregs scores your users for fraud and abuse; from Claude you can investigate any account and its linked accounts, triage escalations, and tune rules, confirming before anything changes. Skills also add Dregs to your app. Connects over OAuth: run /mcp after installing.",
   "author": {
     "name": "Dregs",
     "email": "support@dregs.com",
@@ -17,6 +17,12 @@
     "bot-detection",
     "trust-and-safety",
     "identity-scoring",
+    "mcp",
     "dregs"
-  ]
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://dregs.com/manual/ai-agents/",
+  "supportUrl": "https://dregs.com/contact/",
+  "privacyPolicyUrl": "https://dregs.com/legal/privacy/",
+  "termsOfServiceUrl": "https://dregs.com/legal/terms/"
 }
