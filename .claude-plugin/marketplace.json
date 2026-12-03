@@ -1,6 +1,6 @@
 {
   "name": "dregs",
-  "description": "Dregs's Claude Code plugin: work fraud and abuse detection from Claude, and add Dregs to your app.",
+  "description": "Dregs's Claude Code plugin: find fake signups, bots, and duplicate accounts, and see why each was flagged.",
   "owner": {
     "name": "Dregs",
     "email": "support@dregs.com",
@@ -11,7 +11,7 @@
       "name": "dregs",
       "displayName": "Dregs",
       "source": "./",
-      "description": "Work Dregs fraud and abuse detection from Claude instead of the dashboard: investigate a scored identity and the observations behind it, map its linked accounts, triage escalations, and tune badge and escalation rules, confirming before anything changes. Skills also add Dregs tracking, server events, and webhooks to your app. Connects over OAuth: run /mcp after installing.",
+      "description": "Find the fake signups, bots, and duplicate accounts in your app, and see exactly why each was flagged. Dregs scores your users for fraud and abuse; from Claude you can investigate any account and its linked accounts, triage escalations, and tune rules, confirming before anything changes. Skills also add Dregs to your app. Connects over OAuth: run /mcp after installing.",
       "version": "1.4.0",
       "author": {
         "name": "Dregs"

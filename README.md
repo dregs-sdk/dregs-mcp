@@ -1,11 +1,12 @@
 # Dregs MCP
 
-[Dregs](https://dregs.com) scores a SaaS app's users for fraud and abuse: fake signups, bots, duplicate accounts,
-referral fraud, and account takeover. Dregs MCP is your abuse ops, from the assistant you already use. Run Dregs from
-Claude, ChatGPT, or Cursor: open a scored identity and the observations behind its scores, follow its links to related accounts and devices,
-triage the escalation, and tune the badge and escalation rules that label and flag identities, all without hopping
-through the dashboard. It uses the [Model Context Protocol](https://modelcontextprotocol.io/) (MCP), so it also
-works with Codex, VS Code, and any other client that speaks MCP over HTTP.
+Find the fake signups, bots, and duplicate accounts in your app, and see exactly why each was flagged.
+[Dregs](https://dregs.com) scores your users for fraud and abuse, and Dregs MCP is your abuse ops from the assistant
+you already use. Run Dregs from Claude, ChatGPT, or Cursor: open a scored identity and the observations behind its
+scores, follow its links to related accounts and devices, triage the escalation, and tune the badge and escalation
+rules that label and flag identities, all without hopping through the dashboard. It uses the [Model Context
+Protocol](https://modelcontextprotocol.io/) (MCP), so it also works with Codex, VS Code, and any other client that
+speaks MCP over HTTP.
 
 This repository is the public home for connecting to the Dregs MCP server: setup snippets for each client, the
 Claude Code plugin, and the metadata behind Dregs's listings in MCP directories. The server itself is hosted by
